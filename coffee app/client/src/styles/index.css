@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #f8f2e8;
+    color: #2b1712;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #f8f2e8;
+    color: #2b1712;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Subtle Ethiopian geometric border motif inspired by traditional tibeb patterns */
+.ethiopian-border {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='18' viewBox='0 0 48 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 17L12 3L24 17L36 3L48 17' stroke='%23C9A15A' stroke-opacity='0.45' stroke-width='1.5'/%3E%3Cpath d='M12 10L16 14L12 18L8 14L12 10Z' fill='%23B87945' fill-opacity='0.35'/%3E%3Cpath d='M36 10L40 14L36 18L32 14L36 10Z' fill='%23B87945' fill-opacity='0.35'/%3E%3Ccircle cx='24' cy='5' r='1.8' fill='%23C9A15A' fill-opacity='0.45'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 48px 18px;
+}
+
+.ethiopian-border-dark {
+  background-image: url("data:image/svg+xml,%3Csvg width='48' height='18' viewBox='0 0 48 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 17L12 3L24 17L36 3L48 17' stroke='%232B1712' stroke-opacity='0.12' stroke-width='1.4'/%3E%3Cpath d='M12 10L15.5 13.5L12 17L8.5 13.5L12 10Z' fill='%23B87945' fill-opacity='0.22'/%3E%3Cpath d='M36 10L39.5 13.5L36 17L32.5 13.5L36 10Z' fill='%23B87945' fill-opacity='0.22'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 48px 18px;
+}
+
+/* Custom warm scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3e9db;
+}
+::-webkit-scrollbar-thumb {
+  background: #b87945;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2b1712;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #ede2d3 25%, #f6efe5 50%, #ede2d3 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
